@@ -1,0 +1,258 @@
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/inter/300.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* EMENSE Lavender Theme */
+    --background: 0 0% 100%;
+    --foreground: 270 10% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 270 10% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 270 10% 15%;
+
+    /* Bright Lavender #B391D7 */
+    --primary: 272 46% 71%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Medium Lavender #CC9CD1 */
+    --secondary: 296 40% 71%;
+    --secondary-foreground: 270 10% 15%;
+
+    --muted: 270 20% 96%;
+    --muted-foreground: 270 10% 45%;
+
+    --accent: 296 40% 71%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 270 20% 90%;
+    --input: 270 20% 90%;
+    --ring: 272 46% 71%;
+
+    --radius: 0.75rem;
+
+    /* Custom EMENSE tokens */
+    --lavender-light: 270 30% 97%;
+    --lavender-soft: 272 46% 92%;
+    --lavender-bright: 272 46% 71%;
+    --lavender-medium: 296 40% 71%;
+    --lavender-deep: 272 50% 55%;
+    --gold: 45 85% 55%;
+    --gold-soft: 45 60% 75%;
+    --rose: 340 60% 75%;
+    --rose-soft: 340 40% 92%;
+
+    /* Gradients */
+    --gradient-lavender: linear-gradient(135deg, hsl(272 46% 71%) 0%, hsl(296 40% 71%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(270 30% 97%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(270 30% 98%) 100%);
+    --gradient-shimmer: linear-gradient(90deg, transparent 0%, hsl(0 0% 100% / 0.5) 50%, transparent 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(272 46% 71% / 0.15);
+    --shadow-card: 0 8px 32px -8px hsl(272 46% 71% / 0.2);
+    --shadow-elevated: 0 16px 48px -12px hsl(272 46% 71% / 0.25);
+
+    /* Typography */
+    --font-display: "Playfair Display", serif;
+    --font-body: "Inter", sans-serif;
+
+    /* Sidebar */
+    --sidebar-background: 270 30% 98%;
+    --sidebar-foreground: 270 10% 25%;
+    --sidebar-primary: 272 46% 71%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 270 30% 95%;
+    --sidebar-accent-foreground: 270 10% 25%;
+    --sidebar-border: 270 20% 90%;
+    --sidebar-ring: 272 46% 71%;
+  }
+
+  .dark {
+    --background: 270 15% 8%;
+    --foreground: 270 10% 95%;
+
+    --card: 270 15% 12%;
+    --card-foreground: 270 10% 95%;
+
+    --popover: 270 15% 12%;
+    --popover-foreground: 270 10% 95%;
+
+    --primary: 272 46% 71%;
+    --primary-foreground: 270 15% 8%;
+
+    --secondary: 296 40% 71%;
+    --secondary-foreground: 270 15% 8%;
+
+    --muted: 270 15% 18%;
+    --muted-foreground: 270 10% 65%;
+
+    --accent: 296 40% 65%;
+    --accent-foreground: 270 15% 8%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 270 15% 20%;
+    --input: 270 15% 20%;
+    --ring: 272 46% 71%;
+
+    --lavender-light: 270 15% 15%;
+    --lavender-soft: 272 30% 20%;
+    --sidebar-background: 270 15% 10%;
+    --sidebar-foreground: 270 10% 90%;
+    --sidebar-primary: 272 46% 71%;
+    --sidebar-primary-foreground: 270 15% 8%;
+    --sidebar-accent: 270 15% 15%;
+    --sidebar-accent-foreground: 270 10% 90%;
+    --sidebar-border: 270 15% 20%;
+    --sidebar-ring: 272 46% 71%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-lavender);
+  }
+
+  .bg-gradient-lavender {
+    background-image: var(--gradient-lavender);
+  }
+
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  /* Quote styling */
+  .quote-text {
+    font-family: var(--font-display);
+    font-style: italic;
+    @apply text-muted-foreground;
+  }
+
+  /* Shimmer animation */
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+  }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--gradient-shimmer);
+    animation: shimmer 2s infinite;
+  }
+
+  /* Fade in animation */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+
+  /* Float animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Sparkle animation */
+  @keyframes sparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+  }
+
+  .animate-sparkle {
+    animation: sparkle 2s ease-in-out infinite;
+  }
+
+  /* Pulse glow */
+  @keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 20px hsl(272 46% 71% / 0.3); }
+    50% { box-shadow: 0 0 40px hsl(272 46% 71% / 0.5); }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
